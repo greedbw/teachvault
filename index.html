@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="TeachVault — a shared resource library for Botswana teachers.">
+  <title>TeachVault | Teacher Resource Network</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TeachVault home">
+      <span class="brand-mark">📚</span>
+      <span><strong>TeachVault</strong><small>TEACHER RESOURCE NETWORK</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a class="active" href="#library">Library</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="loginBtn">Log in</button>
+      <button class="btn btn-primary" id="uploadTopBtn">＋ Upload resource</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">BUILT FOR TEACHERS IN BOTSWANA</span>
+        <h1>Great teaching resources<br><em>are meant to be shared.</em></h1>
+        <p>Find past papers, tests, memoranda and classroom resources shared by fellow teachers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#library">Explore resources <span>→</span></a>
+          <button class="btn btn-outline-light" id="heroUploadBtn">Share a resource</button>
+        </div>
+        <div class="hero-note"><span class="live-dot"></span> A growing library, powered by teachers.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper paper-back"><span>STANDARD 5</span><b>SCIENCE</b><small>END OF TERM</small></div>
+        <div class="paper paper-front"><span class="paper-icon">📄</span><b>MATHEMATICS</b><small>QUESTION PAPER</small><div class="fake-lines"></div><div class="fake-lines short"></div><div class="paper-stamp">TEACHVAULT</div></div>
+        <div class="floating-cap">🎓</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Platform highlights">
+      <div><strong>Open library</strong><span>Browse without an account</span></div>
+      <div><strong>Teacher powered</strong><span>Shared by the community</span></div>
+      <div><strong>Free access</strong><span>Download resources</span></div>
+    </section>
+
+    <section class="content-section" id="library">
+      <div class="section-heading">
+        <div><span class="eyebrow dark">DISCOVER & DOWNLOAD</span><h2>Resource library</h2><p>Find a resource for your next lesson or assessment.</p></div>
+        <button class="btn btn-primary desktop-upload" id="uploadLibraryBtn">＋ Upload resource</button>
+      </div>
+
+      <div class="search-panel">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search papers, subjects or keywords…"></label>
+        <div class="filters">
+          <select id="levelFilter" aria-label="Filter by level"><option value="">All levels</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option></select>
+          <select id="subjectFilter" aria-label="Filter by subject"><option value="">All subjects</option><option>Mathematics</option><option>English</option><option>Setswana</option><option>Science</option><option>Social Studies</option><option>Agriculture</option></select>
+          <select id="typeFilter" aria-label="Filter by resource type"><option value="">All resource types</option><option>Examination</option><option>Test</option><option>Memorandum</option><option>Worksheet</option></select>
+          <select id="yearFilter" aria-label="Filter by year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select>
+        </div>
+      </div>
+
+      <div class="results-line"><span id="resultCount">6 resources</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>🔎</div><h3>No resources found</h3><p>Try changing your search or filters.</p></div>
+      <p class="demo-notice">Preview content: these are sample resources for demonstrating the interface. Real uploads and downloads will be enabled when we connect the backend.</p>
+    </section>
+
+    <section class="contribute" id="how-it-works">
+      <div class="contribute-icon">🤝</div>
+      <div><span class="eyebrow dark">STRONGER TOGETHER</span><h2>Have a paper to share?</h2><p>Your resource could save another teacher hours of preparation.</p></div>
+      <button class="btn btn-primary" id="contributeBtn">Become a contributor <span>→</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">📚</span><span><strong>TeachVault</strong><small>TEACHER RESOURCE NETWORK</small></span></a><span>Made for teachers in Botswana. <span class="muted">© 2026 TeachVault</span></span></footer>
+
+  <dialog id="uploadDialog" class="modal">
+    <form id="uploadForm">
+      <div class="modal-head"><div><span class="eyebrow dark">CONTRIBUTE TO THE LIBRARY</span><h2>Upload a resource</h2></div><button type="button" class="close-btn" id="closeUpload" aria-label="Close">×</button></div>
+      <p class="modal-intro">Share a paper, memorandum or classroom resource with other teachers.</p>
+      <div class="form-grid">
+        <label class="field full">Resource title<input required name="title" placeholder="e.g. Standard 5 Mathematics End of Term 2"></label>
+        <label class="field">School level<select required name="level"><option value="">Choose level</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option></select></label>
+        <label class="field">Standard / Form<input required name="grade" placeholder="e.g. Standard 5"></label>
+        <label class="field">Subject<select required name="subject"><option value="">Choose subject</option><option>Mathematics</option><option>English</option><option>Setswana</option><option>Science</option><option>Social Studies</option><option>Agriculture</option><option>Other</option></select></label>
+        <label class="field">Resource type<select required name="type"><option value="">Choose type</option><option>Examination</option><option>Test</option><option>Memorandum</option><option>Worksheet</option></select></label>
+        <label class="field">Year<select name="year"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label>
+        <label class="field">Term<select name="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option>Not applicable</option></select></label>
+        <label class="field full">Choose file<input required type="file" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"><small>PDF, Word documents or images. Maximum 15 MB in this prototype.</small></label>
+      </div>
+      <div class="notice">Uploads will appear in the library and can be reported for moderation. Please only share resources you have permission to distribute.</div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancelUpload">Cancel</button><button class="btn btn-primary" type="submit">Continue</button></div>
+      <p class="auth-note">Account sign-in will be required before publishing. Authentication is not connected in this preview.</p>
+    </form>
+  </dialog>
+
+  <dialog id="loginDialog" class="modal small-modal">
+    <div class="modal-head"><div><span class="eyebrow dark">TEACHER COMMUNITY</span><h2>Welcome to TeachVault</h2></div><button class="close-btn" id="closeLogin" aria-label="Close">×</button></div>
+    <p class="modal-intro">Create an account or log in to upload resources and manage your contributions.</p>
+    <label class="field">Email address<input type="email" placeholder="you@example.com"></label>
+    <label class="field">Password<input type="password" placeholder="Enter your password"></label>
+    <button class="btn btn-primary full-width" id="demoLogin">Continue</button>
+    <p class="auth-note">Account creation and secure sign-in will be connected in the backend milestone.</p>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal small-modal">
+    <div class="modal-head"><div><span class="eyebrow dark">RESOURCE DETAILS</span><h2 id="detailTitle">Resource</h2></div><button class="close-btn" id="closeDetail" aria-label="Close">×</button></div>
+    <div id="detailBody"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" id="reportBtn">⚑ Report resource</button><button class="btn btn-primary" id="downloadBtn">Download</button></div>
+    <p class="auth-note">Downloads are sample actions in this preview. Real file storage will be connected next.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

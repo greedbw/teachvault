@@ -1,0 +1,10 @@
+{
+  "name": "TeachVault — Teacher Resource Network",
+  "short_name": "TeachVault",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fa",
+  "theme_color": "#123b5d",
+  "description": "A shared resource library for teachers in Botswana.",
+  "icons": []
+}
